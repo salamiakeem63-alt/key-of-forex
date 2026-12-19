@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "Analysis": {
+      "title": "Trading Analysis",
+      "description": "A finished daily forex or crypto trading analysis setup posted by the academy owner.",
+      "type": "object",
+      "properties": {
+        "pair": {
+          "type": "string",
+          "description": "Trading instrument pair (e.g. EUR/USD, GBP/JPY, XAU/USD, BTC/USD).",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "side": {
+          "type": "string",
+          "enum": ["Buy", "Sell", "Wait"],
+          "description": "Trade directional bias."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Analysis ready", "Trade active", "Closed"],
+          "description": "Current lifecycle status of the analysis."
+        },
+        "entry": {
+          "type": "string",
+          "description": "Planned entry price level.",
+          "maxLength": 24
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop loss price level.",
+          "maxLength": 24
+        },
+        "target": {
+          "type": "string",
+          "description": "Take profit target level.",
+          "maxLength": 24
+        },
+        "result": {
+          "type": "string",
+          "description": "Realized outcome (e.g. +1.8R).",
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "description": "Reasoning, execution rules, and trade notes.",
+          "maxLength": 4000
+        },
+        "chartImage": {
+          "type": "string",
+          "description": "Compressed chart screenshot data URI or image URL.",
+          "maxLength": 250000
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the analysis is visible to visitors."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Author identifier ('owner').",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the analysis was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the analysis was last updated."
+        }
+      },
+      "required": [
+        "pair",
+        "side",
+        "status",
+        "entry",
+        "stop",
+        "target",
+        "result",
+        "notes",
+        "chartImage",
+        "isPublished",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OwnerProof": {
+      "title": "Owner PIN Proof",
+      "description": "Write-only atomic proof document used to authorize publishing desk mutations via the 4-digit owner PIN.",
+      "type": "object",
+      "properties": {
+        "digest": {
+          "type": "string",
+          "description": "PBKDF2-SHA256 digest derived from the 4-digit owner PIN.",
+          "minLength": 44,
+          "maxLength": 44
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp matching the batch mutation."
+        }
+      },
+      "required": ["digest", "ts"]
+    }
+  },
+  "firestore": {
+    "/analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/Analysis" },
+      "description": "Published daily forex and crypto trading analyses visible to visitors, managed via atomic PIN-verified batches."
+    },
+    "/ownerProofs/{proofId}": {
+      "schema": { "$ref": "#/entities/OwnerProof" },
+      "description": "Write-only atomic PIN verification proofs (unreadable by all clients)."
+    }
+  }
+}

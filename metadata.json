@@ -1,0 +1,8 @@
+{
+  "name": "Remix Key of Forex Academy",
+  "description": "Daily live forex trading analysis with entry, stop, and target levels, position risk calculator, market session schedule, and the Market Solving Strategy Course.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
