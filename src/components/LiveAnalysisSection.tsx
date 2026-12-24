@@ -143,8 +143,19 @@ export function LiveAnalysisSection({ onLoadIntoCalculator }: LiveAnalysisSectio
             updatedAtIso: timestampToIso(data.updatedAt),
           };
         });
-        docs.sort((a, b) => b.createdAtIso.localeCompare(a.createdAtIso));
-        setAnalyses(docs);
+        // Never show the old EUR/USD sample setup, even if a copy is still stored.
+        const realPosts = docs.filter(
+          (d) =>
+            d.id !== 'a1796901368470' &&
+            !(
+              d.pair === 'EUR/USD' &&
+              d.entry === '1.08720' &&
+              d.stop === '1.08800' &&
+              d.target === '1.08450'
+            )
+        );
+        realPosts.sort((a, b) => b.createdAtIso.localeCompare(a.createdAtIso));
+        setAnalyses(realPosts);
         setLoadingFeed(false);
       },
       (error) => {
