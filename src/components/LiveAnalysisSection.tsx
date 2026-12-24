@@ -46,7 +46,6 @@ import {
   AssetCategory,
   TradingAnalysis,
 } from '../types/trading';
-import { SAMPLE_CHART_IMAGE } from '../data/coursePayload';
 import {
   compressChartImage,
   computeSetupMetrics,
@@ -871,13 +870,6 @@ export function LiveAnalysisSection({ onLoadIntoCalculator }: LiveAnalysisSectio
                           className="sr-only"
                         />
                       </label>
-                      <button
-                        type="button"
-                        onClick={() => setChartImage(SAMPLE_CHART_IMAGE)}
-                        className="text-xs font-medium text-[#93aab4] hover:text-[#d9b25c] transition-colors cursor-pointer"
-                      >
-                        Use sample chart
-                      </button>
                       {chartImage && (
                         <button
                           type="button"
