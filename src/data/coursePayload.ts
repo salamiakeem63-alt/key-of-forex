@@ -1,7 +1,5 @@
 import { CourseModule, TradingAnalysis } from '../types/trading';
 
-export const SAMPLE_CHART_IMAGE = '/src/assets/images/eurusd_chart_sample_1797596283552.jpg';
-
 export const DEFAULT_BASELINE_ANALYSIS: TradingAnalysis = {
   id: 'a1796901368470',
   pair: 'EUR/USD',
